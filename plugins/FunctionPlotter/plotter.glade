@@ -97,6 +97,20 @@
     <property name="step-increment">1</property>
     <property name="page-increment">10</property>
   </object>
+  <object class="GtkAdjustment" id="adjustmentOriginX">
+    <property name="lower">0</property>
+    <property name="upper">1000</property>
+    <property name="value">6</property>
+    <property name="step-increment">0.5</property>
+    <property name="page-increment">5</property>
+  </object>
+  <object class="GtkAdjustment" id="adjustmentOriginY">
+    <property name="lower">0</property>
+    <property name="upper">1000</property>
+    <property name="value">10</property>
+    <property name="step-increment">0.5</property>
+    <property name="page-increment">5</property>
+  </object>
   <object class="GtkAdjustment" id="adjustmentKaestchenPerLEX">
     <property name="lower">0</property>
     <property name="upper">100</property>
@@ -679,6 +693,58 @@
                             <property name="top-attach">4</property>
                           </packing>
                         </child>
+                        <child>
+                          <object class="GtkLabel" id="lblOriginX">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="label" translatable="yes">Nullpunkt X (Kästchen)</property>
+                            <property name="tooltip-text" translatable="yes">Abstand des Ursprungs (0,0) vom linken Seitenrand in Kästchen. Wird zwischen Aufrufen gespeichert.</property>
+                          </object>
+                          <packing>
+                            <property name="left-attach">0</property>
+                            <property name="top-attach">5</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkSpinButton" id="spbtOriginX">
+                            <property name="visible">True</property>
+                            <property name="can-focus">True</property>
+                            <property name="adjustment">adjustmentOriginX</property>
+                            <property name="climb-rate">0.5</property>
+                            <property name="digits">1</property>
+                            <property name="numeric">True</property>
+                          </object>
+                          <packing>
+                            <property name="left-attach">1</property>
+                            <property name="top-attach">5</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkLabel" id="lblOriginY">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="label" translatable="yes">Nullpunkt Y (Kästchen)</property>
+                            <property name="tooltip-text" translatable="yes">Abstand des Ursprungs (0,0) vom oberen Seitenrand in Kästchen. Wird zwischen Aufrufen gespeichert.</property>
+                          </object>
+                          <packing>
+                            <property name="left-attach">0</property>
+                            <property name="top-attach">6</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkSpinButton" id="spbtOriginY">
+                            <property name="visible">True</property>
+                            <property name="can-focus">True</property>
+                            <property name="adjustment">adjustmentOriginY</property>
+                            <property name="climb-rate">0.5</property>
+                            <property name="digits">1</property>
+                            <property name="numeric">True</property>
+                          </object>
+                          <packing>
+                            <property name="left-attach">1</property>
+                            <property name="top-attach">6</property>
+                          </packing>
+                        </child>
                       </object>
                     </child>
                     <child type="label">
@@ -710,6 +776,22 @@
                 <property name="can-focus">False</property>
                 <property name="orientation">vertical</property>
                 <property name="spacing">16</property>
+                <child>
+                  <object class="GtkCheckButton" id="cbNurKurve">
+                    <property name="label" translatable="yes">Nur Kurve (kein Koordinatensystem)</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="receives-default">False</property>
+                    <property name="active">False</property>
+                    <property name="draw-indicator">True</property>
+                    <property name="tooltip-text" translatable="yes">Zeichnet nur die Kurve, ohne Achsen, Ticks und Raster. Nützlich zum Einzeichnen weiterer Funktionen in ein bestehendes Koordinatensystem.</property>
+                  </object>
+                  <packing>
+                    <property name="expand">False</property>
+                    <property name="fill">True</property>
+                    <property name="position">0</property>
+                  </packing>
+                </child>
                 <child>
                   <object class="GtkFrame" id="frameAxisLines">
                     <property name="visible">True</property>
@@ -915,7 +997,7 @@
                   <packing>
                     <property name="expand">False</property>
                     <property name="fill">True</property>
-                    <property name="position">0</property>
+                    <property name="position">1</property>
                   </packing>
                 </child>
                 <child>
@@ -1075,7 +1157,7 @@
                   <packing>
                     <property name="expand">False</property>
                     <property name="fill">True</property>
-                    <property name="position">1</property>
+                    <property name="position">2</property>
                   </packing>
                 </child>
                 <child>
@@ -1231,7 +1313,7 @@
                   <packing>
                     <property name="expand">False</property>
                     <property name="fill">True</property>
-                    <property name="position">2</property>
+                    <property name="position">3</property>
                   </packing>
                 </child>
                 <child>
@@ -1270,7 +1352,7 @@
                   <packing>
                     <property name="expand">False</property>
                     <property name="fill">True</property>
-                    <property name="position">3</property>
+                    <property name="position">4</property>
                   </packing>
                 </child>
               </object>

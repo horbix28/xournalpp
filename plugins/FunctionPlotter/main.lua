@@ -1,3 +1,5 @@
+local pluginState = { originX = 6, originY = 10 }  -- persists across calls
+
 function initUi()
   app.registerUi({["menu"] = "Plot function...", ["callback"] = "showDialog"});
 
@@ -55,13 +57,15 @@ function showDialog()
     local factor = getFactor(unit)
     local kaestchenPerLEX = ui.spbtKaestchenPerLEX:get_value()
     local kaestchenPerLEY = ui.spbtKaestchenPerLEY:get_value()
+    local originX = ui.spbtOriginX:get_value()
+    local originY = ui.spbtOriginY:get_value()
+    local kurveOnly = ui.cbNurKurve:get_active()
     local KAESTCHEN_PT = 14.17  -- 1 Kästchen = 5 mm = 14.17 pt
 
     wxpp = { -- xournalpp window
       width = ui.spbtWidth:get_value()*factor,
       height = ui.spbtHeight:get_value()*factor,
-      cx = 300,
-      cy = 200
+      cx = 0, cy = 0
     }
 
     local xcoord, ycoord, strokes = {}, {}, {}
@@ -69,22 +73,14 @@ function showDialog()
     local xc, yc = {}, {}
     local autofit = ui.cbAutoFit:get_active()
 
-    -- Non-autofit: apply Kästchen/LE scale and snap origin to grid
+    -- Non-autofit: apply scale, then place origin
     if not autofit then
-      if kaestchenPerLEX > 0 then
-        wxpp.width  = (wc.xMax - wc.xMin) * kaestchenPerLEX * KAESTCHEN_PT
-      end
-      if kaestchenPerLEY > 0 then
-        wxpp.height = (wc.yMax - wc.yMin) * kaestchenPerLEY * KAESTCHEN_PT
-      end
-      if kaestchenPerLEX > 0 then
-        local ox = -wc.xMin * kaestchenPerLEX * KAESTCHEN_PT + wxpp.cx - wxpp.width/2
-        wxpp.cx = wxpp.cx + math.floor(ox / KAESTCHEN_PT + 0.5) * KAESTCHEN_PT - ox
-      end
-      if kaestchenPerLEY > 0 then
-        local oy = wc.yMin * kaestchenPerLEY * KAESTCHEN_PT + wxpp.cy + wxpp.height/2
-        wxpp.cy = wxpp.cy + math.floor(oy / KAESTCHEN_PT + 0.5) * KAESTCHEN_PT - oy
-      end
+      if kaestchenPerLEX > 0 then wxpp.width  = (wc.xMax - wc.xMin) * kaestchenPerLEX * KAESTCHEN_PT end
+      if kaestchenPerLEY > 0 then wxpp.height = (wc.yMax - wc.yMin) * kaestchenPerLEY * KAESTCHEN_PT end
+      local scX = wxpp.width  / (wc.xMax - wc.xMin)
+      local scY = wxpp.height / (wc.yMax - wc.yMin)
+      wxpp.cx = originX * KAESTCHEN_PT + scX * wc.xMin + wxpp.width  / 2
+      wxpp.cy = originY * KAESTCHEN_PT - scY * wc.yMin - wxpp.height / 2
     end
 
     if autofit then
@@ -111,21 +107,13 @@ function showDialog()
       wc.yMin = yMin
       wc.yMax = yMax
       print(wc.xMin, wc.xMax, wc.yMin, wc.yMax)
-      -- Apply Kästchen/LE scale and snap origin after autofit determined the range
-      if kaestchenPerLEX > 0 then
-        wxpp.width  = (wc.xMax - wc.xMin) * kaestchenPerLEX * KAESTCHEN_PT
-      end
-      if kaestchenPerLEY > 0 then
-        wxpp.height = (wc.yMax - wc.yMin) * kaestchenPerLEY * KAESTCHEN_PT
-      end
-      if kaestchenPerLEX > 0 then
-        local ox = -wc.xMin * kaestchenPerLEX * KAESTCHEN_PT + wxpp.cx - wxpp.width/2
-        wxpp.cx = wxpp.cx + math.floor(ox / KAESTCHEN_PT + 0.5) * KAESTCHEN_PT - ox
-      end
-      if kaestchenPerLEY > 0 then
-        local oy = wc.yMin * kaestchenPerLEY * KAESTCHEN_PT + wxpp.cy + wxpp.height/2
-        wxpp.cy = wxpp.cy + math.floor(oy / KAESTCHEN_PT + 0.5) * KAESTCHEN_PT - oy
-      end
+      -- Apply scale and place origin after autofit determined the range
+      if kaestchenPerLEX > 0 then wxpp.width  = (wc.xMax - wc.xMin) * kaestchenPerLEX * KAESTCHEN_PT end
+      if kaestchenPerLEY > 0 then wxpp.height = (wc.yMax - wc.yMin) * kaestchenPerLEY * KAESTCHEN_PT end
+      local scX = wxpp.width  / (wc.xMax - wc.xMin)
+      local scY = wxpp.height / (wc.yMax - wc.yMin)
+      wxpp.cx = originX * KAESTCHEN_PT + scX * wc.xMin + wxpp.width  / 2
+      wxpp.cy = originY * KAESTCHEN_PT - scY * wc.yMin - wxpp.height / 2
       for i = 1, #xc do
         local xt, yt = xc[i], yc[i]
         local defined = xt~=nil
@@ -203,7 +191,10 @@ function showDialog()
     local displayNumbers = ui.cbNumbers:get_active()
     local displayAxisLabels = ui.cbAxisLabels:get_active()
 
-    if drawAxisLines then
+    pluginState.originX = originX
+    pluginState.originY = originY
+
+    if drawAxisLines and not kurveOnly then
       -- draw x-axis and y-axis
       local xAxis = {x = {mx, Mx}, y = {y0, y0}, lineStyle = axisStyle, color=colAxis, width=lwAxis}
       local yAxis = {x = {x0, x0}, y = {my, My}, lineStyle = axisStyle, color=colAxis, width=lwAxis}
@@ -215,7 +206,7 @@ function showDialog()
       table.insert(strokes, yHead)
     end
 
-    if drawGrid then
+    if drawGrid and not kurveOnly then
       -- draw vertical grid lines
       for i = (wc.xMin // wc.xUnit) + 1, (wc.xMax // wc.xUnit) do
         local xval = fitX(i*wc.xUnit)
@@ -228,7 +219,7 @@ function showDialog()
       end
     end
 
-    if drawTicks then
+    if drawTicks and not kurveOnly then
       -- draw ticks on x-axis
       for i = (wc.xMin // wc.xUnit) + 1, (wc.xMax // wc.xUnit) do
         local xval = fitX(i*wc.xUnit)
@@ -250,7 +241,7 @@ function showDialog()
     local PANGO_SCALE = fontSize > 500 and 1024 or 1   -- accounting for what looks like a bug in lua-lgi
     local font = {name = fontName, size = fontSize/PANGO_SCALE}
 
-    if displayNumbers then
+    if displayNumbers and not kurveOnly then
       -- draw number on x-axis
       for i = (wc.xMin // wc.xUnit) + 1, (wc.xMax // wc.xUnit) do
         local v = i*wc.xUnit
@@ -271,7 +262,7 @@ function showDialog()
       end
     end
 
-    if displayAxisLabels then
+    if displayAxisLabels and not kurveOnly then
       local xval = fitX(wc.xMax)
       local yval = fitY(wc.yMax)
       table.insert(texts, {text = xLabel, font = font, x=xval-font.size, y=y0+font.size, color=colAxis})
@@ -413,5 +404,7 @@ function showDialog()
     return math.floor(256^2*255*rgba.red + 256*255*rgba.green+255*rgba.blue), math.floor(rgba.alpha*255)
   end
 
+  ui.spbtOriginX:set_value(pluginState.originX)
+  ui.spbtOriginY:set_value(pluginState.originY)
   dialog:show_all()
 end

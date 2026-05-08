@@ -59,6 +59,8 @@ denselben Parameter. Für normale Funktionen (kein Parametric) gilt `x(t) = t`.
 | **unit** | Einheit für width/height: `pt` (Punkt), `cm`, `inch`, `Kästchen` (5 mm) |
 | **X: 1 LE = N Kästchen** | X-Achsen-Maßstab: wie viele Kästchen entsprechen 1 Längeneinheit. **Standard: 2** (= 1 cm auf Karopapier). Bei 0: width-Wert gilt. |
 | **Y: 1 LE = N Kästchen** | Y-Achsen-Maßstab, analog zur X-Achse. Kann vom X-Maßstab abweichen (verzerrter Maßstab). Bei 0: height-Wert gilt. |
+| **Nullpunkt X (Kästchen)** | Horizontale Position des Ursprungs (0, 0) auf dem Karopapier, gemessen in Kästchen vom linken Seitenrand. **Standard: 6** |
+| **Nullpunkt Y (Kästchen)** | Vertikale Position des Ursprungs (0, 0) auf dem Karopapier, gemessen in Kästchen vom oberen Seitenrand. **Standard: 10** |
 
 **Maßstab-Beispiele:**
 
@@ -69,12 +71,24 @@ denselben Parameter. Für normale Funktionen (kein Parametric) gilt `x(t) = t`.
 | 4 | 4 Kästchen = 1 LE | 2 cm |
 | 10 | 10 Kästchen = 1 LE | 5 cm |
 
-Der Ursprung (0, 0) wird automatisch auf den nächsten Kästchen-Schnittpunkt
-eingerastet, sodass Achsenbeschriftungen mit dem Karopapier-Raster übereinstimmen.
+Der Nullpunkt wird exakt auf dem angegebenen Kästchen-Schnittpunkt platziert,
+sodass Achsenbeschriftungen präzise mit dem Karopapier-Raster übereinstimmen.
 
 ---
 
 ## Tab „Appearance"
+
+### Option „Nur Kurve"
+
+| Feld | Bedeutung |
+|------|-----------|
+| **Nur Kurve (kein Koordinatensystem)** | Zeichnet ausschließlich die Kurve – ohne Achsen, Pfeile, Ticks, Zahlen und Raster. |
+
+**Verwendungszweck:** Zeichne zuerst eine Funktion *mit* Koordinatensystem (Nullpunkt und Maßstab festlegen). Zeichne danach weitere Funktionen *ohne* Koordinatensystem (gleicher Nullpunkt, gleicher Maßstab, „Nur Kurve" aktiviert) in dasselbe Koordinatensystem ein.
+
+**Wichtig:** Nullpunkt (X/Y in Kästchen) und Maßstab (Kästchen/LE) müssen bei allen Funktionen identisch sein, damit die Kurven korrekt übereinander liegen.
+
+---
 
 ### Bereich „Axis lines" – Koordinatenachsen
 
