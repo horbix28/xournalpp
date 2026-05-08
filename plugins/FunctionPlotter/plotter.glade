@@ -284,6 +284,7 @@
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
                             <property name="text" translatable="yes">t</property>
+                            <property name="tooltip-text" translatable="yes">x-Koordinate als Funktion von t. Standard: t (normale Funktion y=f(x)). Operatoren: + - * / ^ . Funktionen: sin cos tan sqrt abs exp log pi</property>
                           </object>
                           <packing>
                             <property name="left-attach">1</property>
@@ -294,7 +295,8 @@
                           <object class="GtkEntry" id="entryTermY">
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="text" translatable="yes">t^2</property>
+                            <property name="text" translatable="yes">x^2</property>
+                            <property name="tooltip-text" translatable="yes">y-Koordinate als Funktion von t (oder x, beides funktioniert). Beispiele: x^2  sin(x)  (x^2)-2x  cos(t)</property>
                           </object>
                           <packing>
                             <property name="left-attach">1</property>

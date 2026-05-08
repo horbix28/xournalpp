@@ -19,17 +19,25 @@ Xournal++-Seite. Alle Optionen bleiben zwischen Aufrufen erhalten.
 | **samples** | Anzahl der berechneten Punkte. Höherer Wert = glattere Kurve, aber langsamer. Standard: 100 |
 
 **Hinweis zu Formeln:** Erlaubte Operatoren: `+`, `-`, `*`, `/`, `^` (Potenz).
-Funktionen: `sin(t)`, `cos(t)`, `tan(t)`, `sqrt(t)`, `abs(t)`, `exp(t)`, `log(t)`.
-Konstante: `pi`.
+Funktionen: `sin(x)`, `cos(x)`, `tan(x)`, `sqrt(x)`, `abs(x)`, `exp(x)`, `log(x)`.
+Konstanten: `pi`, `e`.
+
+**Variable:** In y(t) kann sowohl `x` als auch `t` verwendet werden — beides bezeichnet
+denselben Parameter. Für normale Funktionen (kein Parametric) gilt `x(t) = t`.
+
+**Implizite Multiplikation** wird automatisch ergänzt:
+`2x` → `2*x`, `2sin(x)` → `2*sin(x)`, `(x+1)(x-1)` → `(x+1)*(x-1)`
 
 **Beispiele:**
 
 | x(t) | y(t) | Ergebnis |
 |------|------|---------|
-| `t` | `t^2` | Parabel y = x² |
-| `t` | `sin(t)` | Sinuskurve |
+| `t` | `x^2` | Parabel y = x² |
+| `t` | `(x^2)-2x` | y = x²-2x |
+| `t` | `sin(x)` | Sinuskurve |
+| `t` | `2sin(x)` | y = 2·sin(x) |
 | `cos(t)` | `sin(t)` | Einheitskreis |
-| `t` | `t^3 - t` | Kubische Funktion |
+| `t` | `x^3 - x` | Kubische Funktion |
 
 ---
 

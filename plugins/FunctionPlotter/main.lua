@@ -287,18 +287,30 @@ function showDialog()
     end
   end
 
+  local function preprocess(expr)
+    -- implicit multiplication: 2x → 2*x, 2( → 2*(, )( → )*(
+    -- exception: digit+e/E is scientific notation (1e5), leave unchanged
+    expr = expr:gsub("(%d)([%a%(])", function(d, c)
+      if c == "e" or c == "E" then return nil end
+      return d .. "*" .. c
+    end)
+    expr = expr:gsub("%)([%d%a%(])", ")*%1")
+    return expr
+  end
+
   function eval(f, t)
     if f~="x" and f~="y" then
       print("invalid function argument")
       return
     end
     local fstr = f=="x" and ui.entryTermX:get_text() or ui.entryTermY:get_text()
+    fstr = preprocess(fstr)
 
     local parsedExp, cerr = luaxp.compile(fstr)
     if parsedExp == nil then
       print("Parsing failed: " .. cerr.message)
     end
-    local context = {t = t, pi = math.pi}
+    local context = {t = t, x = t, pi = math.pi}
     local resultValue, rerr = luaxp.run(parsedExp, context)
     if resultValue == nil then
       print("Evaluation failed: " .. rerr.message)
