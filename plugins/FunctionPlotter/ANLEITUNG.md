@@ -1,0 +1,136 @@
+# FunctionPlotter – Bedienungsanleitung
+
+Aufruf über **Plugin → Plot function...**
+
+Das Plugin zeichnet parametrische Funktionen (x(t), y(t)) auf die aktuelle
+Xournal++-Seite. Alle Optionen bleiben zwischen Aufrufen erhalten.
+
+---
+
+## Tab „Function"
+
+### Bereich „Function" – Was wird gezeichnet?
+
+| Feld | Bedeutung |
+|------|-----------|
+| **x(t)** | x-Koordinate als Funktion des Parameters t. Für normale Funktionen: `t` (Standardwert) |
+| **y(t)** | y-Koordinate als Funktion des Parameters t. Beispiel: `t^2` für eine Parabel |
+| **tmin / tmax** | Parameterbereich. Bei `x(t)=t` entspricht das dem x-Achsenbereich |
+| **samples** | Anzahl der berechneten Punkte. Höherer Wert = glattere Kurve, aber langsamer. Standard: 100 |
+
+**Hinweis zu Formeln:** Erlaubte Operatoren: `+`, `-`, `*`, `/`, `^` (Potenz).
+Funktionen: `sin(t)`, `cos(t)`, `tan(t)`, `sqrt(t)`, `abs(t)`, `exp(t)`, `log(t)`.
+Konstante: `pi`.
+
+**Beispiele:**
+
+| x(t) | y(t) | Ergebnis |
+|------|------|---------|
+| `t` | `t^2` | Parabel y = x² |
+| `t` | `sin(t)` | Sinuskurve |
+| `cos(t)` | `sin(t)` | Einheitskreis |
+| `t` | `t^3 - t` | Kubische Funktion |
+
+---
+
+### Bereich „Coordinate window" – Welcher Ausschnitt?
+
+| Feld | Bedeutung |
+|------|-----------|
+| **auto-fit** | Passt xmin/xmax/ymin/ymax automatisch an die berechneten Funktionswerte an. Die manuellen Felder werden ignoriert. |
+| **xmin / xmax** | Sichtbarer Bereich der x-Achse (nur aktiv wenn auto-fit aus) |
+| **ymin / ymax** | Sichtbarer Bereich der y-Achse (nur aktiv wenn auto-fit aus) |
+
+---
+
+### Bereich „Dimensions in Xournal++" – Wie groß wird die Zeichnung?
+
+| Feld | Bedeutung |
+|------|-----------|
+| **width / height** | Manuelle Größe der Zeichnung in der gewählten Einheit. Wird ignoriert, wenn X/Y-Kästchen-Skalierung > 0. |
+| **unit** | Einheit für width/height: `pt` (Punkt), `cm`, `inch`, `Kästchen` (5 mm) |
+| **X: 1 LE = N Kästchen** | X-Achsen-Maßstab: wie viele Kästchen entsprechen 1 Längeneinheit. **Standard: 2** (= 1 cm auf Karopapier). Bei 0: width-Wert gilt. |
+| **Y: 1 LE = N Kästchen** | Y-Achsen-Maßstab, analog zur X-Achse. Kann vom X-Maßstab abweichen (verzerrter Maßstab). Bei 0: height-Wert gilt. |
+
+**Maßstab-Beispiele:**
+
+| Kästchen/LE | Bedeutung | 1 LE entspricht |
+|-------------|-----------|-----------------|
+| 1 | 1 Kästchen = 1 LE | 5 mm |
+| **2** | **2 Kästchen = 1 LE** | **1 cm** ← Standard |
+| 4 | 4 Kästchen = 1 LE | 2 cm |
+| 10 | 10 Kästchen = 1 LE | 5 cm |
+
+Der Ursprung (0, 0) wird automatisch auf den nächsten Kästchen-Schnittpunkt
+eingerastet, sodass Achsenbeschriftungen mit dem Karopapier-Raster übereinstimmen.
+
+---
+
+## Tab „Appearance"
+
+### Bereich „Axis lines" – Koordinatenachsen
+
+| Feld | Bedeutung |
+|------|-----------|
+| **Draw** | Zeichnet x- und y-Achse mit Pfeilspitzen |
+| **Display axis labels** | Zeigt die Label-Texte (x-label / y-label) an den Achsenenden |
+| **Line color** | Farbe der Achsen und Beschriftungen |
+| **Line style** | `plain` = durchgehend, `dash` = gestrichelt, `dot` = gepunktet, `dashdot` = Strich-Punkt |
+| **Line width** | Strichstärke der Achsen in pt |
+| **x-label / y-label** | Beschriftungstext am Ende der Achsen (Standard: „x" und „y") |
+
+---
+
+### Bereich „Ticks" – Teilstriche und Zahlen
+
+| Feld | Bedeutung |
+|------|-----------|
+| **Draw** | Zeichnet Teilstriche auf den Achsen |
+| **Display numbers** | Zeigt Zahlenwerte an den Teilstrichen |
+| **x unit / y unit** | Abstand zwischen den Teilstrichen in Längeneinheiten. Standard: 1 (= jede Längeneinheit ein Strich) |
+| **tick height** | Höhe der Teilstriche in pt |
+
+**Tipp:** Bei Maßstab 1 LE = 2 Kästchen und x unit = 1 fällt jeder Teilstrich auf
+einen geraden Kästchen-Schnittpunkt.
+
+---
+
+### Bereich „Grid" – Hilfslinien-Raster
+
+| Feld | Bedeutung |
+|------|-----------|
+| **Draw** | Zeichnet ein Gitternetz (Hilfslinien) |
+| **Line color** | Farbe der Gitterlinien (Standard: Grau) |
+| **Line style** | Linienstil der Gitterlinien |
+| **Line width** | Strichstärke der Gitterlinien |
+
+Das Raster folgt dem x unit / y unit-Abstand aus dem Ticks-Bereich.
+
+---
+
+### Bereich „Font" – Schrift für Beschriftungen
+
+Schriftart und -größe für alle Textbeschriftungen (Achsen-Labels, Zahlen an Teilstrichen).
+
+---
+
+## Typisches Beispiel: Parabel auf Karopapier
+
+Einstellungen für y = x², Maßstab 1 LE = 2 Kästchen (1 cm):
+
+| Feld | Wert |
+|------|------|
+| x(t) | `t` |
+| y(t) | `t^2` |
+| tmin | `-3` |
+| tmax | `3` |
+| xmin | `-3` |
+| xmax | `3` |
+| ymin | `0` |
+| ymax | `9` |
+| X: 1 LE = N Kästchen | `2` |
+| Y: 1 LE = N Kästchen | `2` |
+| Axis lines Draw | ✓ |
+| Ticks Draw | ✓ |
+| Display numbers | ✓ |
+| x unit / y unit | `1` |

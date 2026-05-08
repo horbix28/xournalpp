@@ -53,7 +53,8 @@ function showDialog()
 
     local unit = ui.comboentryUnit:get_text()
     local factor = getFactor(unit)
-    local kaestchenPerLE = ui.spbtKaestchenPerLE:get_value()
+    local kaestchenPerLEX = ui.spbtKaestchenPerLEX:get_value()
+    local kaestchenPerLEY = ui.spbtKaestchenPerLEY:get_value()
     local KAESTCHEN_PT = 14.17  -- 1 Kästchen = 5 mm = 14.17 pt
 
     wxpp = { -- xournalpp window
@@ -68,10 +69,22 @@ function showDialog()
     local xc, yc = {}, {}
     local autofit = ui.cbAutoFit:get_active()
 
-    -- Non-autofit: apply Kästchen/LE scale immediately
-    if kaestchenPerLE > 0 and not autofit then
-      wxpp.width  = (wc.xMax - wc.xMin) * kaestchenPerLE * KAESTCHEN_PT
-      wxpp.height = (wc.yMax - wc.yMin) * kaestchenPerLE * KAESTCHEN_PT
+    -- Non-autofit: apply Kästchen/LE scale and snap origin to grid
+    if not autofit then
+      if kaestchenPerLEX > 0 then
+        wxpp.width  = (wc.xMax - wc.xMin) * kaestchenPerLEX * KAESTCHEN_PT
+      end
+      if kaestchenPerLEY > 0 then
+        wxpp.height = (wc.yMax - wc.yMin) * kaestchenPerLEY * KAESTCHEN_PT
+      end
+      if kaestchenPerLEX > 0 then
+        local ox = -wc.xMin * kaestchenPerLEX * KAESTCHEN_PT + wxpp.cx - wxpp.width/2
+        wxpp.cx = wxpp.cx + math.floor(ox / KAESTCHEN_PT + 0.5) * KAESTCHEN_PT - ox
+      end
+      if kaestchenPerLEY > 0 then
+        local oy = wc.yMin * kaestchenPerLEY * KAESTCHEN_PT + wxpp.cy + wxpp.height/2
+        wxpp.cy = wxpp.cy + math.floor(oy / KAESTCHEN_PT + 0.5) * KAESTCHEN_PT - oy
+      end
     end
 
     if autofit then
@@ -98,10 +111,20 @@ function showDialog()
       wc.yMin = yMin
       wc.yMax = yMax
       print(wc.xMin, wc.xMax, wc.yMin, wc.yMax)
-      -- Apply Kästchen/LE scale after autofit determined the coordinate range
-      if kaestchenPerLE > 0 then
-        wxpp.width  = (wc.xMax - wc.xMin) * kaestchenPerLE * KAESTCHEN_PT
-        wxpp.height = (wc.yMax - wc.yMin) * kaestchenPerLE * KAESTCHEN_PT
+      -- Apply Kästchen/LE scale and snap origin after autofit determined the range
+      if kaestchenPerLEX > 0 then
+        wxpp.width  = (wc.xMax - wc.xMin) * kaestchenPerLEX * KAESTCHEN_PT
+      end
+      if kaestchenPerLEY > 0 then
+        wxpp.height = (wc.yMax - wc.yMin) * kaestchenPerLEY * KAESTCHEN_PT
+      end
+      if kaestchenPerLEX > 0 then
+        local ox = -wc.xMin * kaestchenPerLEX * KAESTCHEN_PT + wxpp.cx - wxpp.width/2
+        wxpp.cx = wxpp.cx + math.floor(ox / KAESTCHEN_PT + 0.5) * KAESTCHEN_PT - ox
+      end
+      if kaestchenPerLEY > 0 then
+        local oy = wc.yMin * kaestchenPerLEY * KAESTCHEN_PT + wxpp.cy + wxpp.height/2
+        wxpp.cy = wxpp.cy + math.floor(oy / KAESTCHEN_PT + 0.5) * KAESTCHEN_PT - oy
       end
       for i = 1, #xc do
         local xt, yt = xc[i], yc[i]

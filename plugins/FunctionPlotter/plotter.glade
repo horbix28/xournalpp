@@ -97,7 +97,14 @@
     <property name="step-increment">1</property>
     <property name="page-increment">10</property>
   </object>
-  <object class="GtkAdjustment" id="adjustmentKaestchenPerLE">
+  <object class="GtkAdjustment" id="adjustmentKaestchenPerLEX">
+    <property name="lower">0</property>
+    <property name="upper">100</property>
+    <property name="value">2</property>
+    <property name="step-increment">0.5</property>
+    <property name="page-increment">1</property>
+  </object>
+  <object class="GtkAdjustment" id="adjustmentKaestchenPerLEY">
     <property name="lower">0</property>
     <property name="upper">100</property>
     <property name="value">2</property>
@@ -615,11 +622,11 @@
                           </packing>
                         </child>
                         <child>
-                          <object class="GtkLabel" id="lblKaestchenPerLE">
+                          <object class="GtkLabel" id="lblKaestchenPerLEX">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">1 LE = N Kästchen</property>
-                            <property name="tooltip-text" translatable="yes">Maßstab: 1 Längeneinheit = N Kästchen (je 5 mm = 14,17 pt). Bei 0 werden Breite/Höhe oben verwendet.</property>
+                            <property name="label" translatable="yes">X: 1 LE = N Kästchen</property>
+                            <property name="tooltip-text" translatable="yes">X-Maßstab: 1 Längeneinheit = N Kästchen (je 5 mm = 14,17 pt). Bei 0 werden Breite/Höhe oben verwendet.</property>
                           </object>
                           <packing>
                             <property name="left-attach">0</property>
@@ -627,19 +634,47 @@
                           </packing>
                         </child>
                         <child>
-                          <object class="GtkSpinButton" id="spbtKaestchenPerLE">
+                          <object class="GtkSpinButton" id="spbtKaestchenPerLEX">
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="adjustment">adjustmentKaestchenPerLE</property>
+                            <property name="adjustment">adjustmentKaestchenPerLEX</property>
                             <property name="climb-rate">0.5</property>
                             <property name="digits">1</property>
                             <property name="numeric">True</property>
                             <property name="value">2</property>
-                            <property name="tooltip-text" translatable="yes">Maßstab: 1 Längeneinheit = N Kästchen (je 5 mm). Standard: 2. Bei 0 werden Breite/Höhe oben verwendet.</property>
+                            <property name="tooltip-text" translatable="yes">X-Maßstab: 1 LE = N Kästchen. Standard: 2 (= 1 cm). Bei 0 gilt der Breite-Wert oben.</property>
                           </object>
                           <packing>
                             <property name="left-attach">1</property>
                             <property name="top-attach">3</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkLabel" id="lblKaestchenPerLEY">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="label" translatable="yes">Y: 1 LE = N Kästchen</property>
+                            <property name="tooltip-text" translatable="yes">Y-Maßstab: 1 Längeneinheit = N Kästchen (je 5 mm = 14,17 pt). Bei 0 werden Breite/Höhe oben verwendet.</property>
+                          </object>
+                          <packing>
+                            <property name="left-attach">0</property>
+                            <property name="top-attach">4</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkSpinButton" id="spbtKaestchenPerLEY">
+                            <property name="visible">True</property>
+                            <property name="can-focus">True</property>
+                            <property name="adjustment">adjustmentKaestchenPerLEY</property>
+                            <property name="climb-rate">0.5</property>
+                            <property name="digits">1</property>
+                            <property name="numeric">True</property>
+                            <property name="value">2</property>
+                            <property name="tooltip-text" translatable="yes">Y-Maßstab: 1 LE = N Kästchen. Standard: 2 (= 1 cm). Bei 0 gilt der Höhe-Wert oben.</property>
+                          </object>
+                          <packing>
+                            <property name="left-attach">1</property>
+                            <property name="top-attach">4</property>
                           </packing>
                         </child>
                       </object>
