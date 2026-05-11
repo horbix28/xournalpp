@@ -61,6 +61,8 @@ denselben Parameter. Für normale Funktionen (kein Parametric) gilt `x(t) = t`.
 | **Y: 1 LE = N Kästchen** | Y-Achsen-Maßstab, analog zur X-Achse. Kann vom X-Maßstab abweichen (verzerrter Maßstab). Bei 0: height-Wert gilt. |
 | **Nullpunkt X (Kästchen)** | Horizontale Position des Ursprungs (0, 0) auf dem Karopapier, gemessen in Kästchen vom linken Seitenrand. **Standard: 6** |
 | **Nullpunkt Y (Kästchen)** | Vertikale Position des Ursprungs (0, 0) auf dem Karopapier, gemessen in Kästchen vom oberen Seitenrand. **Standard: 10** |
+| **Seitenmitte** | Setzt Nullpunkt X/Y automatisch auf die Mitte der aktuellen Seite. |
+| **Bildschirmmitte** | Setzt Nullpunkt X/Y näherungsweise auf die aktuell sichtbare Bildschirmmitte (±1–3 Kästchen Ungenauigkeit möglich). Tipp: Zuerst zur gewünschten Stelle scrollen, dann klicken. |
 
 **Maßstab-Beispiele:**
 

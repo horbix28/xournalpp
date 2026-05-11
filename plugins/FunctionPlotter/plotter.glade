@@ -236,7 +236,7 @@
                 <property name="orientation">vertical</property>
                 <property name="spacing">16</property>
                 <child>
-                  <object class="GtkFrame" id="frameFunctio">
+                  <object class="GtkFrame" id="frameFunction">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
                     <property name="margin-top">8</property>
@@ -520,9 +520,6 @@
                             <property name="top-attach">0</property>
                           </packing>
                         </child>
-                        <child>
-                          <placeholder/>
-                        </child>
                       </object>
                     </child>
                     <child type="label">
@@ -743,6 +740,59 @@
                           <packing>
                             <property name="left-attach">1</property>
                             <property name="top-attach">6</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkBox">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="spacing">6</property>
+                            <child>
+                              <object class="GtkButton" id="btnPageCenter">
+                                <property name="label" translatable="yes">Seitenmitte</property>
+                                <property name="visible">True</property>
+                                <property name="can-focus">True</property>
+                                <property name="receives-default">True</property>
+                                <property name="tooltip-text" translatable="yes">Setzt den Nullpunkt auf die Mitte der aktuellen Seite.</property>
+                              </object>
+                              <packing>
+                                <property name="expand">True</property>
+                                <property name="fill">True</property>
+                                <property name="position">0</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkButton" id="btnScreenCenter">
+                                <property name="label" translatable="yes">Bildschirmmitte</property>
+                                <property name="visible">True</property>
+                                <property name="can-focus">True</property>
+                                <property name="receives-default">True</property>
+                                <property name="tooltip-text" translatable="yes">Setzt den Nullpunkt näherungsweise auf die aktuell sichtbare Bildschirmmitte (±1–3 Kästchen Ungenauigkeit).</property>
+                              </object>
+                              <packing>
+                                <property name="expand">True</property>
+                                <property name="fill">True</property>
+                                <property name="position">1</property>
+                              </packing>
+                            </child>
+                          </object>
+                          <packing>
+                            <property name="left-attach">0</property>
+                            <property name="top-attach">7</property>
+                            <property name="width">2</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkLabel" id="lblPageSize">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="label"></property>
+                            <property name="xalign">0</property>
+                          </object>
+                          <packing>
+                            <property name="left-attach">0</property>
+                            <property name="top-attach">8</property>
+                            <property name="width">2</property>
                           </packing>
                         </child>
                       </object>
@@ -1188,9 +1238,6 @@
                                 <property name="fill">True</property>
                                 <property name="position">0</property>
                               </packing>
-                            </child>
-                            <child>
-                              <placeholder/>
                             </child>
                           </object>
                           <packing>
