@@ -51,9 +51,14 @@ function showDialog()
   end
 
   local Gtk    = lgi.require("Gtk", "3.0")
-  local assert = lgi.assert
   local builder = Gtk.Builder()
-  assert(builder:add_from_file(SourcePath .. "plotter.glade"))
+  do
+    local _, gladeErr = builder:add_from_file(SourcePath .. "plotter.glade")
+    if gladeErr ~= nil then
+      app.openDialog("Fehler beim Laden der UI:\n" .. tostring(gladeErr), {"OK"}, "", true)
+      return
+    end
+  end
   local ui     = builder.objects
   local dialog = ui.dlgMain
 

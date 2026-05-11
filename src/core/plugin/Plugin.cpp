@@ -288,10 +288,11 @@ auto Plugin::callFunction(const std::string& fnc, ptrdiff_t mode) -> bool {
 
     // Run the function
     if (lua_pcall(lua.get(), numArgs, 0, 0)) {
-        const char* errMsg = lua_tostring(lua.get(), -1);
+        const char* rawMsg = lua_tostring(lua.get(), -1);
+        std::string errMsg = rawMsg ? rawMsg : "(non-string Lua error object)";
         XojMsgBox::showPluginMessage(name, errMsg, true);
 
-        g_warning("Error in Plugin: \"%s\", error: \"%s\"", name.c_str(), errMsg);
+        g_warning("Error in Plugin: \"%s\", error: \"%s\"", name.c_str(), errMsg.c_str());
         return false;
     }
 
@@ -305,10 +306,11 @@ auto Plugin::callFunction(const std::string& fnc, const char* s) -> bool {
 
     // Run the function
     if (lua_pcall(lua.get(), 1, 0, 0)) {
-        const char* errMsg = lua_tostring(lua.get(), -1);
+        const char* rawMsg = lua_tostring(lua.get(), -1);
+        std::string errMsg = rawMsg ? rawMsg : "(non-string Lua error object)";
         XojMsgBox::showPluginMessage(name, errMsg, true);
 
-        g_warning("Error in Plugin: \"%s\", error: \"%s\"", name.c_str(), errMsg);
+        g_warning("Error in Plugin: \"%s\", error: \"%s\"", name.c_str(), errMsg.c_str());
         return false;
     }
 
