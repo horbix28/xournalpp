@@ -404,11 +404,14 @@ function showDialog()
   end
 
   function ui.btnPageCenter.on_clicked()
-    local ok, doc = pcall(app.getDocumentStructure)
-    if ok and doc and doc.pages and doc.pages[1] then
+    local doc = app.getDocumentStructure()
+    if doc and doc.pages and doc.pages[1] then
       local page = doc.pages[1]
       ui.spbtOriginX:set_value(page.pageWidth  / KAESTCHEN_PT / 2)
       ui.spbtOriginY:set_value(page.pageHeight / KAESTCHEN_PT / 2)
+      local pw = math.floor(page.pageWidth  / KAESTCHEN_PT)
+      local ph = math.floor(page.pageHeight / KAESTCHEN_PT)
+      ui.lblPageSize:set_text(string.format("(Seite: ca. %d x %d Kaestchen)", pw, ph))
     end
   end
 
@@ -450,14 +453,6 @@ function showDialog()
   ui.spbtTickHeight:set_value(pluginState.tickHeight)
   ui.entryLabelX:set_text(pluginState.labelX)
   ui.entryLabelY:set_text(pluginState.labelY)
-
-  -- Page size hint
-  local ok, doc = pcall(app.getDocumentStructure)
-  if ok and doc and doc.pages and doc.pages[1] then
-    local pw = math.floor(doc.pages[1].pageWidth  / KAESTCHEN_PT)
-    local ph = math.floor(doc.pages[1].pageHeight / KAESTCHEN_PT)
-    ui.lblPageSize:set_text(string.format("(Seite: ca. %d × %d Kästchen)", pw, ph))
-  end
 
   dialog:show_all()
 end
